@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nossa casa | Ellen Rodrigues</title>
+<meta name="description" content="Missão: comprar a nossa casa própria. Ebooks, Pix e o show da nossa casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --butter:#FBEFC9; --butter-2:#F6E3A6; --cream:#FFFBEF;
+    --brown:#5A3E2B; --brown-2:#7A5840; --muted:#8C6F58;
+    --line:#EBD9A8; --ok:#3F7D4E;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--butter);color:var(--brown);
+    font-family:"Nunito",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 56px}
+  header{text-align:center;margin-bottom:18px}
+  .house{width:64px;height:64px;margin:0 auto 10px;display:block}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:6px 0 8px}
+  .sub{margin:0;color:var(--brown-2);font-size:16px;font-style:italic}
+  .mission{display:block;font-family:"Nunito",sans-serif;font-size:15px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#B8862B;margin-bottom:4px}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px auto 4px;max-width:340px}
+  .cd-u{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;text-align:center}
+  .cd-u b{display:block;font-family:"Fraunces",Georgia,serif;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+  .cd-u span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .cd-cap{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--brown-2)}
+  .days{display:inline-flex;align-items:baseline;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin:4px 0 12px}
+  .days b{font-family:"Fraunces",Georgia,serif;font-size:26px;line-height:1}
+  .days span{font-size:14px;font-weight:700;color:var(--brown-2)}
+  .why{font-size:15px;color:var(--brown-2);text-align:center;margin:22px 4px 16px}
+  .opt{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B8862B}
+  .tag-black{display:inline-block;margin:0 0 10px;background:#2B1F16;color:#F6E3A6;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+  .opt-text{margin:0;font-size:15px;color:var(--brown-2)}
+
+  .card{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px 20px;
+    box-shadow:0 10px 30px -18px rgba(90,62,43,.45)}
+  .pix-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:0 0 12px}
+  .pix-title svg{flex:none}
+  .key-box{background:#fff;border:1.5px dashed var(--butter-2);border-radius:14px;padding:12px 14px;
+    font-weight:700;font-size:17px;word-break:break-all;text-align:center}
+  .key-type{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+  .btn{appearance:none;border:0;cursor:pointer;width:100%;border-radius:999px;padding:16px 18px;
+    font:800 17px/1 "Nunito",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .08s ease, background .2s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-main{background:var(--brown);color:#fff;margin-top:14px}
+  .btn-main.done{background:var(--ok)}
+  .btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-top:10px;font-size:15px;padding:13px 16px}
+  .btn-ghost.done{border-color:var(--ok);color:var(--ok)}
+  .steps{margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--brown-2)}
+  .steps li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+  .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--butter-2);color:var(--brown);
+    font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
+  details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brown-2);list-style:none;text-align:center}
+  summary::-webkit-details-marker{display:none}
+  #qr{display:grid;place-items:center;margin:14px auto 4px;background:#fff;padding:12px;border-radius:14px;width:max-content}
+  .qr-note{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
+  .warn{background:#FFE9D6;border:1px solid #F2C9A5;color:#8A4B1F;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
+
+  .to-story{display:block;text-align:center;margin:22px 0 6px;font-weight:700;color:var(--brown-2);text-decoration:none;font-size:15px}
+  .to-story span{display:block;font-size:20px;line-height:1;margin-top:4px}
+
+  .story{margin-top:26px}
+  .story h2{font-family:"Fraunces",Georgia,serif;font-size:24px;margin:0 0 12px;line-height:1.2}
+  .story p{margin:0 0 14px;font-size:16.5px}
+  .story .big{font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.35;margin:22px 0;padding-left:14px;border-left:4px solid var(--butter-2)}
+  .sign{margin-top:20px;font-weight:700}
+  .sign small{display:block;font-weight:600;color:var(--muted)}
+
+  .alt{margin-top:28px;text-align:center;font-size:15px;color:var(--brown-2)}
+  .alt a{color:var(--brown);font-weight:800}
+  .back-top{margin-top:22px}
+  .show{margin:26px -18px 0;background:#2a0f14;color:#fff7ec;padding:22px 0 8px;border-radius:22px}
+  .show h2{font-family:"Fraunces",Georgia,serif;font-size:24px;line-height:1.2;margin:0 18px 6px;text-align:center}
+  .show p{margin:0 18px 10px;text-align:center;font-size:15px;color:#f3d9c4}
+  .show iframe{display:block;width:100%;height:1100px;border:0;background:#2a0f14;border-radius:0 0 22px 22px}
+  @media(min-width:700px){.wrap{max-width:760px}}
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--brown);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;
+    transition:all .25s ease;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="house" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M8 30 32 10l24 20" fill="none" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 26v26h34V26" fill="#FFFBEF" stroke="#5A3E2B" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 46c-6-4-9-7-9-10.5a4.5 4.5 0 0 1 9-1.2 4.5 4.5 0 0 1 9 1.2C41 39 38 42 32 46Z" fill="#E9B949"/>
+    </svg>
+    <p class="kicker">Ellen, Roner e os meninos</p>
+    <h1><span class="mission">Missão</span>Comprar a nossa casa própria</h1>
+    <div class="cd" id="countdown" aria-label="Contagem regressiva para a missão">
+      <div class="cd-u"><b id="cdD">70</b><span>dias</span></div>
+      <div class="cd-u"><b id="cdH">00</b><span>horas</span></div>
+      <div class="cd-u"><b id="cdM">00</b><span>min</span></div>
+      <div class="cd-u"><b id="cdS">00</b><span>seg</span></div>
+    </div>
+    <p class="cd-cap" id="cdCap">para a nossa missão</p>
+    <p class="sub">Mas cremos que Aquele que prometeu é fiel para cumprir. 🤍</p>
+  </header>
+
+  <section class="card" id="ebook" aria-label="Comprar ebook">
+    <p class="opt">Opção 1</p>
+    <p class="tag-black">Combo Black Friday</p>
+    <p class="pix-title">📘 7 ebooks pelo preço de 1</p>
+    <p class="opt-text">Leve todos os meus ebooks e ajude a nossa missão. Cada combo vendido é um passo a mais rumo à nossa casa.</p>
+    <a class="btn btn-main" href="https://pay.hotmart.com/V108580193W?checkoutMode=10" target="_blank" rel="noopener" style="text-decoration:none">Quero o combo com 7 ebooks</a>
+  </section>
+
+  <p class="why">A gente cria produtos digitais, mas muitas pessoas pediram a nossa chave Pix porque querem nos abençoar sem receber nada em troca. Por isso, deixamos também o Pix aqui.</p>
+
+  <section class="card" id="pix" aria-label="Chave Pix">
+    <p class="opt">Opção 2</p>
+    <div class="warn" id="warn">Falta colocar a chave Pix nesta página.</div>
+    <p class="pix-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M12 1.5 22.5 12 12 22.5 1.5 12Z"/><path fill="#fff" d="M12 7.2 16.8 12 12 16.8 7.2 12Z"/></svg>
+      Abençoe com Pix
+    </p>
+
+    <div class="key-box"><span class="key-type" id="keyType">Chave Pix</span><span id="keyText"></span></div>
+
+    <button class="btn btn-main" id="copyKey" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copiar chave Pix</span>
+    </button>
+    <button class="btn btn-ghost" id="copyCode" type="button">
+      <span>Copiar Pix copia e cola</span>
+    </button>
+
+    <ul class="steps">
+      <li><span class="num">1</span><span>Toque em copiar.</span></li>
+      <li><span class="num">2</span><span>Abra o app do seu banco e vá em <b>Pix</b>.</span></li>
+      <li><span class="num">3</span><span>Cole a chave (ou o copia e cola), escolha o valor e confirme.</span></li>
+    </ul>
+
+    <details>
+      <summary>Está no computador? Mostrar QR Code</summary>
+      <div id="qr"></div>
+      <p class="qr-note">Aponte a câmera do app do banco para o código.</p>
+    </details>
+  </section>
+
+  <section class="show" id="show" aria-label="O show da nossa casa">
+    <h2>O show da nossa casa</h2>
+    <p>Cada ebook comprado é um tijolinho. Procure o seu nome e deixe um recado pra gente!</p>
+    <iframe id="showf" src="show.html" title="O show da nossa casa" loading="lazy"></iframe>
+  </section>
+
+  <a class="to-story" href="#historia">Conheça a nossa história<span>↓</span></a>
+
+  <article class="story" id="historia">
+    <h2>Dois filhos, uma conta negativa e um sonho que continua de pé</h2>
+
+    <p>Oi, eu sou a Ellen. Moro em Criciúma com o Roner, meu marido, e os nossos dois meninos. A gente mora de aluguel, numa casa que virou o nosso lar.</p>
+
+    <p>Um dia a dona da casa contou que ia colocá-la à venda. Eu podia ter começado a procurar outro lugar. Em vez disso, pedi seis meses para juntar o dinheiro e comprar a casa. E ela aceitou.</p>
+
+    <p class="big">Só que, naquele momento, a nossa conta estava no negativo.</p>
+
+    <p>Com dois filhos pequenos e as contas chegando, eu decidi não voltar para o CLT. Queria mais tempo com os meus filhos e escolhi trabalhar pela internet, à noite, depois que eles dormem.</p>
+
+    <p>Escrevi o meu primeiro ebook, sobre gestação. Ele foi lançado com um vídeo que viralizou, e foi com essas vendas que a gente quitou todas as nossas dívidas. Pela primeira vez em muito tempo, saímos do negativo.</p>
+
+    <p>Agora estamos juntando para o próximo passo: comprar a casa onde os nossos filhos estão crescendo. Estou contando essa jornada aos poucos, numa série de vídeos no Instagram, sem esconder nada.</p>
+
+    <p>No dia 20 de novembro, faltavam 70 dias para o fim do prazo. Parece pouco tempo, mas cremos que Aquele que prometeu é fiel para cumprir.</p>
+
+    <p>A gente segue criando produtos digitais pra chegar lá. Mas muitas pessoas pediram a nossa chave Pix porque querem nos abençoar sem receber nada em troca, e por isso resolvemos deixar este link. Se não puder agora, tudo bem: compartilhar esta página ou mandar uma oração já é muito. 🤍</p>
+
+    <p class="sign">Com carinho,<br>Ellen Rodrigues<small>@ellenrodriguesr9</small></p>
+  </article>
+
+  <a class="btn btn-main back-top" href="https://pay.hotmart.com/V108580193W?checkoutMode=10" target="_blank" rel="noopener" style="text-decoration:none">Quero o combo com 7 ebooks</a>
+  <a class="btn btn-ghost" href="#pix" style="text-decoration:none">Quero abençoar com Pix</a>
+
+  <footer>Obrigada por fazer parte da nossa história.</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ====== CONFIGURAÇÃO ======
+  const PIX = {
+    key: "ellenrodriguesr9@gmail.com", // chave Pix (celular no formato +5548999999999, e-mail, CPF só números ou chave aleatória)
+    keyLabel: "Chave Pix (e-mail)",   // ex.: "Celular", "E-mail", "CPF", "Chave aleatória"
+    name: "ELLEN RODRIGUES", // nome do recebedor (sem acento, até 25 letras)
+    city: "CRICIUMA"         // cidade (sem acento, até 15 letras)
+  };
+  // ==========================
+
+  function tlv(id, value){ return id + String(value.length).padStart(2,"0") + value; }
+  function crc16(str){
+    let crc = 0xFFFF;
+    for (let i = 0; i < str.length; i++){
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++){
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        crc &= 0xFFFF;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4,"0");
+  }
+  function clean(s, max){
+    return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 ]/g,"").toUpperCase().slice(0,max);
+  }
+  function pixPayload(){
+    const acct = tlv("00","br.gov.bcb.pix") + tlv("01", PIX.key.trim());
+    let p = tlv("00","01") + tlv("26", acct) + tlv("52","0000") + tlv("53","986") +
+            tlv("58","BR") + tlv("59", clean(PIX.name,25)) + tlv("60", clean(PIX.city,15)) +
+            tlv("62", tlv("05","***")) + "6304";
+    return p + crc16(p);
+  }
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2600);
+  }
+  async function copy(text, btn, okLabel){
+    const label = btn.querySelector("span:last-child");
+    const original = label.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch(e){
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(_){}
+      ta.remove();
+    }
+    btn.classList.add("done"); label.textContent = okLabel;
+    toast("Copiado! Agora é só colar no app do banco.");
+    setTimeout(()=>{ btn.classList.remove("done"); label.textContent = original; }, 3000);
+  }
+
+  // Contagem regressiva: 70 dias a partir de 20/11/2026, até o fim de 29/01/2027 (horário de Brasília)
+  (function(){
+    const deadline = new Date("2027-01-29T23:59:59-03:00").getTime();
+    const $ = id => document.getElementById(id);
+    const pad = n => String(n).padStart(2,"0");
+    function tick(){
+      let ms = deadline - Date.now();
+      if (ms <= 0){
+        $("countdown").style.display = "none";
+        $("cdCap").textContent = "Chegou o dia! Obrigada por cada oração 🤍";
+        return clearInterval(timer);
+      }
+      const s = Math.floor(ms/1000);
+      $("cdD").textContent = Math.floor(s/86400);
+      $("cdH").textContent = pad(Math.floor(s%86400/3600));
+      $("cdM").textContent = pad(Math.floor(s%3600/60));
+      $("cdS").textContent = pad(s%60);
+    }
+    const timer = setInterval(tick, 1000);
+    tick();
+  })();
+
+  const hasKey = PIX.key.trim().length > 0;
+  document.getElementById("keyType").textContent = PIX.keyLabel;
+  document.getElementById("keyText").textContent = hasKey ? PIX.key : "(chave aqui)";
+  if (!hasKey) document.getElementById("warn").style.display = "block";
+
+  document.getElementById("copyKey").addEventListener("click", e => {
+    if (!hasKey) return toast("A chave Pix ainda não foi colocada.");
+    copy(PIX.key.trim(), e.currentTarget, "Chave copiada!");
+  });
+  document.getElementById("copyCode").addEventListener("click", e => {
+    if (!hasKey) return toast("A chave Pix ainda não foi colocada.");
+    copy(pixPayload(), e.currentTarget, "Código copiado!");
+  });
+
+  if (hasKey && window.QRCode){
+    try { new QRCode(document.getElementById("qr"), { text: pixPayload(), width: 200, height: 200, colorDark:"#3B2A1D", colorLight:"#ffffff", correctLevel: QRCode.CorrectLevel.M }); }
+    catch(e){}
+  }
+  addEventListener("message",e=>{if(e.source===document.getElementById("showf").contentWindow&&e.data&&typeof e.data.showH==="number")document.getElementById("showf").style.height=Math.min(4000,Math.max(500,e.data.showH))+"px"});
+</script>
+</body>
+</html>
