@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A nossa casa | Ellen Rodrigues</title>
 <meta name="description" content="Missão: comprar a nossa casa própria. O show da nossa casa, ebooks e Pix.">
+<meta property="og:title" content="Missão: comprar a nossa casa própria">
+<meta property="og:description" content="Cada ebook é um tijolinho. Venha ver o show da nossa casa e deixe o seu!">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Página de abertura com cortinas de teatro que se abrem para um palco onde a casa é o cenário e bonequinhos deixam tijolinhos. Tem contagem regressiva da missão, lista de quem acabou de deixar seu tijolinho, links para comprar ebooks ou contribuir por Pix e um campo para deixar recado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -377,7 +382,7 @@ $("q").addEventListener("input",()=>{const q=norm($("q").value),out=$("found");i
   const n=NAMES.filter(x=>norm(x).startsWith(q)).length;
   out.textContent=n?`Achamos ${n.toLocaleString("pt-BR")} tijolinho${n>1?"s":""} com esse nome. Seu tijolinho já está na casa!`:"Ainda não achamos esse nome. Tente só o primeiro nome.";});
 fetch("names.json").then(r=>r.json()).then(n=>{NAMES=n;$("tot").textContent=`${n.length.toLocaleString("pt-BR")} tijolinhos garantidos até agora`;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(let i=0;i<Math.min(T,n.length);i++)addBrick(i);n.slice(-60).reverse().forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});placed=n.length;idx=n.length;num.textContent=n.length.toLocaleString("pt-BR")}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){paused=true;$("play").textContent="Continuar";for(let i=0;i<Math.min(T,n.length);i++)addBrick(i);n.slice(-60).reverse().forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});placed=n.length;idx=n.length;num.textContent=n.length.toLocaleString("pt-BR")}
 }).catch(()=>{$("tot").textContent="Não foi possível carregar os nomes."});
 function loadAprov(){if(!SCRIPT_URL)return;fetch(SCRIPT_URL).then(r=>r.json()).then(a=>{if(Array.isArray(a))APROV=a.filter(x=>x&&x.n&&x.m).map(x=>({n:String(x.n).slice(0,31),m:String(x.m).slice(0,45)}))}).catch(()=>{})}
 loadAprov();setInterval(loadAprov,300000);
@@ -445,7 +450,7 @@ requestAnimationFrame(tick);
   const hasKey = PIX.key.trim().length > 0;
   document.getElementById("keyType").textContent = PIX.keyLabel;
   document.getElementById("keyText").textContent = hasKey ? PIX.key : "(chave aqui)";
-  if (!hasKey) document.getElementById("warn").style.display = "block";
+  if (!hasKey) toast("A chave Pix ainda não foi colocada.");
 
   document.getElementById("copyKey").addEventListener("click", e => {
     if (!hasKey) return toast("A chave Pix ainda não foi colocada.");
