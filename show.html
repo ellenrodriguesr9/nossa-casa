@@ -159,7 +159,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 {
 // Endereço do "App da Web" da planilha de recados (Apps Script). Vazio = recados só aparecem pra quem escreveu.
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbytvmiUd4ciapoPB17_WxwGdwsGQptpLyWR7PkGQfbGNGFBfRTIyWUzENcvHNsfl3IB/exec";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz9rVczvnEV0SPyyPNeQVBzdfIduNVv0p4MgWHdcPn4eyVnnjAvIDKVaV2wcd9BjYTP/exec";
 let NAMES=[];
 const NS="http://www.w3.org/2000/svg";
 const $=i=>document.getElementById(i);
@@ -215,7 +215,7 @@ function makeActor(name,frase){
   el("rect",{x:-bw/2,y:-178,width:bw,height:44,rx:14,fill:"#ffc94a"},bub);
   el("path",{d:"M-8,-135 L0,-122 L8,-135Z",fill:"#ffc94a"},bub);
   const bt=el("text",{x:0,y:-150,"text-anchor":"middle","font-family":"Baloo 2, sans-serif","font-weight":800,"font-size":17,fill:"#2a0f14"},bub);bt.textContent=fr;
-  const start=left?-60:1260, stop=left?SPOTL[(sL++)%2]:SPOTR[(sR++)%2];
+  const start=left?-60:1260, stop=frase?(left?560:640):(left?SPOTL[(sL++)%2]:SPOTR[(sR++)%2]);
   return{g,l1,l2,a1,a2,carry:true,brick,bub,name,dir:left?1:-1,x:start,start,stop,phase:"in",t:0,step:0};
 }
 
@@ -223,7 +223,7 @@ function tick(now){
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;
   if(!paused){
     spawnT-=dt;
-    if(spawnT<=0&&actors.length<4&&(FILA.length||NAMES.length)){let a;if(!FILA.length&&APROV.length&&++spawnN%4===0){FILA.push(APROV[apI++%APROV.length])}if(FILA.length){const f=FILA.shift();a=makeActor(f.n,f.m);a.first=false;a.mine=true}else{a=makeActor(NAMES[idx%NAMES.length]);a.first=idx<NAMES.length;idx++}actors.push(a);spawnT=1.2}
+    if(spawnT<=0&&actors.length<4&&(FILA.length||NAMES.length)){let a;if(!FILA.length&&APROV.length&&!actors.some(x=>x.mine)&&++spawnN%4===0){FILA.push(APROV[apI++%APROV.length])}if(FILA.length&&!actors.some(x=>x.mine)){const f=FILA.shift();a=makeActor(f.n,f.m);a.first=false;a.mine=true}else{a=makeActor(NAMES[idx%NAMES.length]);a.first=idx<NAMES.length;idx++}actors.push(a);spawnT=1.2}
     for(const a of actors){
       const sp=150;
       if(a.phase==="in"){a.x+=a.dir*sp*dt;a.step+=dt*10;if((a.stop-a.x)*a.dir<=0){a.x=a.stop;a.t=0;
