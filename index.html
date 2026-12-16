@@ -2,164 +2,228 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A nossa casa | Ellen Rodrigues</title>
-<meta name="description" content="Missão: comprar a nossa casa própria. Ebooks, Pix e o show da nossa casa.">
+<meta name="description" content="Missão: comprar a nossa casa própria. O show da nossa casa, ebooks e Pix.">
+<meta name="claude:search" content="Página de abertura com cortinas de teatro que se abrem para um palco onde a casa é o cenário e bonequinhos deixam tijolinhos. Tem contagem regressiva da missão, lista de quem acabou de deixar seu tijolinho, links para comprar ebooks ou contribuir por Pix e um campo para deixar recado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-  :root{
-    --butter:#FBEFC9; --butter-2:#F6E3A6; --cream:#FFFBEF;
-    --brown:#5A3E2B; --brown-2:#7A5840; --muted:#8C6F58;
-    --line:#EBD9A8; --ok:#3F7D4E;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--butter);color:var(--brown);
-    font-family:"Nunito",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:480px;margin:0 auto;padding:28px 18px 56px}
-  header{text-align:center;margin-bottom:18px}
-  .house{width:64px;height:64px;margin:0 auto 10px;display:block}
-  .kicker{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-  h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:6px 0 8px}
-  .sub{margin:0;color:var(--brown-2);font-size:16px;font-style:italic}
-  .mission{display:block;font-family:"Nunito",sans-serif;font-size:15px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#B8862B;margin-bottom:4px}
-  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px auto 4px;max-width:340px}
-  .cd-u{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px 4px 8px;text-align:center}
-  .cd-u b{display:block;font-family:"Fraunces",Georgia,serif;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
-  .cd-u span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-  .cd-cap{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--brown-2)}
-  .days{display:inline-flex;align-items:baseline;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin:4px 0 12px}
-  .days b{font-family:"Fraunces",Georgia,serif;font-size:26px;line-height:1}
-  .days span{font-size:14px;font-weight:700;color:var(--brown-2)}
-  .why{font-size:15px;color:var(--brown-2);text-align:center;margin:22px 4px 16px}
-  .opt{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B8862B}
-  .tag-black{display:inline-block;margin:0 0 10px;background:#2B1F16;color:#F6E3A6;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
-  .opt-text{margin:0;font-size:15px;color:var(--brown-2)}
-
-  .card{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px 20px;
-    box-shadow:0 10px 30px -18px rgba(90,62,43,.45)}
-  .pix-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:0 0 12px}
-  .pix-title svg{flex:none}
-  .key-box{background:#fff;border:1.5px dashed var(--butter-2);border-radius:14px;padding:12px 14px;
-    font-weight:700;font-size:17px;word-break:break-all;text-align:center}
-  .key-type{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
-  .btn{appearance:none;border:0;cursor:pointer;width:100%;border-radius:999px;padding:16px 18px;
-    font:800 17px/1 "Nunito",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;
-    transition:transform .08s ease, background .2s ease}
-  .btn:active{transform:scale(.98)}
-  .btn-main{background:var(--brown);color:#fff;margin-top:14px}
-  .btn-main.done{background:var(--ok)}
-  .btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown);margin-top:10px;font-size:15px;padding:13px 16px}
-  .btn-ghost.done{border-color:var(--ok);color:var(--ok)}
-  .steps{margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--brown-2)}
-  .steps li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
-  .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--butter-2);color:var(--brown);
-    font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:1px}
-  details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-  summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--brown-2);list-style:none;text-align:center}
-  summary::-webkit-details-marker{display:none}
-  #qr{display:grid;place-items:center;margin:14px auto 4px;background:#fff;padding:12px;border-radius:14px;width:max-content}
-  .qr-note{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
-  .warn{background:#FFE9D6;border:1px solid #F2C9A5;color:#8A4B1F;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
-
-  .to-story{display:block;text-align:center;margin:22px 0 6px;font-weight:700;color:var(--brown-2);text-decoration:none;font-size:15px}
-  .to-story span{display:block;font-size:20px;line-height:1;margin-top:4px}
-
-  .story{margin-top:26px}
-  .story h2{font-family:"Fraunces",Georgia,serif;font-size:24px;margin:0 0 12px;line-height:1.2}
-  .story p{margin:0 0 14px;font-size:16.5px}
-  .story .big{font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.35;margin:22px 0;padding-left:14px;border-left:4px solid var(--butter-2)}
-  .sign{margin-top:20px;font-weight:700}
-  .sign small{display:block;font-weight:600;color:var(--muted)}
-
-  .alt{margin-top:28px;text-align:center;font-size:15px;color:var(--brown-2)}
-  .alt a{color:var(--brown);font-weight:800}
-  .back-top{margin-top:22px}
-  .show{margin:26px -18px 0;background:#2a0f14;color:#fff7ec;padding:22px 0 8px;border-radius:22px}
-  .show h2{font-family:"Fraunces",Georgia,serif;font-size:24px;line-height:1.2;margin:0 18px 6px;text-align:center}
-  .show p{margin:0 18px 10px;text-align:center;font-size:15px;color:#f3d9c4}
-  .show iframe{display:block;width:100%;height:1100px;border:0;background:#2a0f14;border-radius:0 0 22px 22px}
-  @media(min-width:700px){.wrap{max-width:760px}}
-  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--muted)}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;
-    background:var(--brown);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;
-    transition:all .25s ease;pointer-events:none;z-index:9}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+:root{color-scheme:dark;--bg:#2a0f14;--card:#3d1820;--line:#6a2b36;--ink:#fff7ec;--gold:#ffc94a;--soft:#f3d9c4;--ok:#5fbf7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 8px}
+button,.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#2a0f14;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--soft)}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--soft);background:var(--card);color:var(--ink);width:100%}
+input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <svg class="house" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M8 30 32 10l24 20" fill="none" stroke="#5A3E2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15 26v26h34V26" fill="#FFFBEF" stroke="#5A3E2B" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M32 46c-6-4-9-7-9-10.5a4.5 4.5 0 0 1 9-1.2 4.5 4.5 0 0 1 9 1.2C41 39 38 42 32 46Z" fill="#E9B949"/>
-    </svg>
-    <p class="kicker">Ellen, Roner e os meninos</p>
-    <h1><span class="mission">Missão</span>Comprar a nossa casa própria</h1>
-    <div class="cd" id="countdown" aria-label="Contagem regressiva para a missão">
-      <div class="cd-u"><b id="cdD">70</b><span>dias</span></div>
-      <div class="cd-u"><b id="cdH">00</b><span>horas</span></div>
-      <div class="cd-u"><b id="cdM">00</b><span>min</span></div>
-      <div class="cd-u"><b id="cdS">00</b><span>seg</span></div>
-    </div>
-    <p class="cd-cap" id="cdCap">para a nossa missão</p>
-    <p class="sub">Mas cremos que Aquele que prometeu é fiel para cumprir. 🤍</p>
-  </header>
+<style>
+.top{text-align:center;padding:26px 16px 14px}
+.top .k{margin:0;color:var(--gold);font-weight:800;letter-spacing:.04em}
+.top h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:2px 0 12px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto 8px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px 6px}
+.cd b{display:block;font-size:clamp(28px,6vw,40px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--soft)}
+.top .sub{margin:6px 0 0;color:var(--soft);font-style:italic}
+</style>
+<header class="top">
+  <p class="k">Ellen, Roner e os meninos</p>
+  <h1>Missão: comprar a nossa casa própria</h1>
+  <div class="cd" id="cd" aria-label="Contagem regressiva para a missão">
+    <div><b id="cdD">--</b><span>dias</span></div><div><b id="cdH">--</b><span>horas</span></div><div><b id="cdM">--</b><span>min</span></div><div><b id="cdS">--</b><span>seg</span></div>
+  </div>
+  <p class="sub" id="cdCap">Cremos que Aquele que prometeu é fiel para cumprir.</p>
+</header>
 
-  <section class="card" id="ebook" aria-label="Comprar ebook">
-    <p class="opt">Opção 1</p>
-    <p class="tag-black">Combo Black Friday</p>
-    <p class="pix-title">📘 7 ebooks pelo preço de 1</p>
-    <p class="opt-text">Leve todos os meus ebooks e ajude a nossa missão. Cada combo vendido é um passo a mais rumo à nossa casa.</p>
-    <a class="btn btn-main" href="https://pay.hotmart.com/V108580193W?checkoutMode=10" target="_blank" rel="noopener" style="text-decoration:none">Quero o combo com 7 ebooks</a>
-  </section>
+<style>
+.stage{max-width:1240px;margin:0 auto;padding:0 16px}
+svg{display:block;width:100%;height:auto;border-radius:18px;background:#14060a}
+#cL,#cR{transition:transform 2.2s cubic-bezier(.65,0,.25,1)}
+.aberto #cL{transform:translateX(-640px)}.aberto #cR{transform:translateX(640px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.cnt b{font-size:clamp(34px,6vw,48px);line-height:1;color:var(--gold);margin-right:8px}
+.cnt span{color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.ctl button{min-height:44px;font-size:15px}
+</style>
+<section class="stage" aria-label="O show da nossa casa">
+<svg id="sc" viewBox="0 0 1200 680" role="img" aria-label="Palco com a casa ao centro e bonequinhos trazendo tijolinhos">
+  <defs>
+    <radialGradient id="spot" cx="50%" cy="0%" r="90%">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a2b"/><stop offset="1" stop-color="#3d2214"/>
+    </linearGradient>
+    <linearGradient id="cur" x1="0" x2="1">
+      <stop offset="0" stop-color="#7d0c1e"/><stop offset=".5" stop-color="#c8162f"/><stop offset="1" stop-color="#7d0c1e"/>
+    </linearGradient>
+    <pattern id="fold" width="70" height="680" patternUnits="userSpaceOnUse"><rect width="70" height="680" fill="url(#cur)"/></pattern>
+    <clipPath id="facade"><polygon points="360,592 360,410 600,342 840,410 840,592"/></clipPath>
+  </defs>
 
-  <p class="why">A gente cria produtos digitais, mas muitas pessoas pediram a nossa chave Pix porque querem nos abençoar sem receber nada em troca. Por isso, deixamos também o Pix aqui.</p>
+  <!-- fundo: céu e árvores pintados como cenário -->
+  <rect width="1200" height="680" fill="#1c0a10"/>
+  <rect x="120" y="60" width="960" height="550" fill="#2f7fe0"/>
+  <rect x="120" y="60" width="960" height="200" fill="#1f63c4"/>
+  <g fill="#2f6b2a">
+    <circle cx="230" cy="330" r="90"/><circle cx="330" cy="290" r="80"/><circle cx="430" cy="300" r="70"/>
+    <circle cx="760" cy="290" r="85"/><circle cx="880" cy="300" r="95"/><circle cx="990" cy="330" r="85"/>
+    <circle cx="600" cy="300" r="60"/><rect x="140" y="320" width="930" height="140"/>
+  </g>
+  <g fill="#3f8a36"><circle cx="280" cy="350" r="55"/><circle cx="930" cy="360" r="60"/><circle cx="700" cy="330" r="45"/></g>
+  <polygon points="380,60 820,60 1000,610 200,610" fill="url(#spot)"/>
+  <!-- gramado e chão do palco -->
+  <rect x="120" y="455" width="960" height="150" fill="#5fa93a"/>
+  <rect y="600" width="1200" height="80" fill="url(#floor)"/>
+  <rect y="598" width="1200" height="6" fill="#ffc94a" opacity=".6"/>
 
-  <section class="card" id="pix" aria-label="Chave Pix">
-    <p class="opt">Opção 2</p>
-    <div class="warn" id="warn">Falta colocar a chave Pix nesta página.</div>
-    <p class="pix-title">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M12 1.5 22.5 12 12 22.5 1.5 12Z"/><path fill="#fff" d="M12 7.2 16.8 12 12 16.8 7.2 12Z"/></svg>
-      Abençoe com Pix
-    </p>
+  <!-- a casa: começa só no contorno e vai sendo erguida tijolinho por tijolinho -->
+  <g id="house">
+    <polygon points="360,592 360,410 600,342 840,410 840,592" fill="#f6efd6" opacity=".28"/>
+    <g id="bricks" clip-path="url(#facade)"></g>
+    <polygon points="360,592 360,410 600,342 840,410 840,592" fill="none" stroke="#fff7ec" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>
+    <g id="details" opacity=".35">
+      <rect x="392" y="440" width="170" height="150" fill="#d9c97f" opacity=".55"/>
+      <rect x="370" y="430" width="22" height="160" fill="#efe1a6" stroke="#cdbd7a"/>
+      <rect x="452" y="470" width="52" height="118" fill="#8f5d36" stroke="#6b4325" stroke-width="3"/>
+      <g stroke="#6b4325" stroke-width="2" opacity=".6"><line x1="460" y1="485" x2="496" y2="485"/><line x1="460" y1="510" x2="496" y2="510"/><line x1="460" y1="535" x2="496" y2="535"/><line x1="460" y1="560" x2="496" y2="560"/></g>
+      <rect x="426" y="472" width="16" height="78" fill="#cfe7f0" stroke="#7a4b2a" stroke-width="4"/>
+      <rect x="514" y="472" width="16" height="78" fill="#cfe7f0" stroke="#7a4b2a" stroke-width="4"/>
+      <rect x="640" y="455" width="126" height="86" fill="#9a6338" stroke="#7a4b2a" stroke-width="5"/>
+      <line x1="703" y1="455" x2="703" y2="541" stroke="#7a4b2a" stroke-width="4"/>
+      <g stroke="#7a4b2a" stroke-width="2"><line x1="644" y1="463" x2="762" y2="463"/><line x1="644" y1="471" x2="762" y2="471"/><line x1="644" y1="479" x2="762" y2="479"/><line x1="644" y1="487" x2="762" y2="487"/><line x1="644" y1="495" x2="762" y2="495"/><line x1="644" y1="503" x2="762" y2="503"/><line x1="644" y1="511" x2="762" y2="511"/><line x1="644" y1="519" x2="762" y2="519"/><line x1="644" y1="527" x2="762" y2="527"/><line x1="644" y1="535" x2="762" y2="535"/></g>
+    </g>
+    <!-- telhado baixo de duas águas, com acabamento claro -->
+    <polygon points="335,418 600,336 865,418 865,408 600,326 335,408" fill="#e8dcc2" stroke="#b9a98c" stroke-width="2"/>
+    <rect x="352" y="588" width="496" height="16" fill="#6b4a33"/>
+    <g fill="#5d9b4a"><path d="M790,588 l8,-26 l6,22 l6,-28 l5,30 l7,-20 l2,22z"/></g>
+  </g>
 
-    <div class="key-box"><span class="key-type" id="keyType">Chave Pix</span><span id="keyText"></span></div>
+  <!-- bonequinhos -->
+  <g id="people"></g>
 
-    <button class="btn btn-main" id="copyKey" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copiar chave Pix</span>
-    </button>
-    <button class="btn btn-ghost" id="copyCode" type="button">
-      <span>Copiar Pix copia e cola</span>
-    </button>
+  <!-- cortinas -->
+  <path d="M0,0 H170 C150,200 190,420 120,680 H0 Z" fill="url(#cur)"/>
+  <path d="M1200,0 H1030 C1050,200 1010,420 1080,680 H1200 Z" fill="url(#cur)"/>
+  <g id="cL"><rect x="-10" y="0" width="620" height="680" fill="url(#fold)"/><rect x="600" y="0" width="10" height="680" fill="#5e0915"/></g>
+  <g id="cR"><rect x="590" y="0" width="620" height="680" fill="url(#fold)"/><rect x="590" y="0" width="10" height="680" fill="#5e0915"/></g>
+  <path d="M0,0 H1200 V62 Q1100,96 1000,58 Q900,96 800,58 Q700,96 600,58 Q500,96 400,58 Q300,96 200,58 Q100,96 0,58 Z" fill="#9d0f24"/>
+  <path d="M0,58 Q100,96 200,58 Q300,96 400,58 Q500,96 600,58 Q700,96 800,58 Q900,96 1000,58 Q1100,96 1200,58" fill="none" stroke="#ffc94a" stroke-width="4"/>
+  <text id="banner" x="600" y="40" text-anchor="middle" fill="#fff7ec" font-family="Baloo 2, sans-serif" font-weight="800" font-size="28">O show da nossa casa</text>
+</svg>
+<div class="bar">
+  <p class="cnt" style="margin:0"><b id="num">0</b><span>tijolinhos deixados · meta: 15.000</span></p>
+  <div class="ctl"><button id="play" type="button">Pausar</button><button id="again" class="ghost" type="button">Recomeçar</button><button id="mus" class="ghost" type="button" aria-pressed="false">🎵 Ligar música</button></div>
+</div>
+<p id="tot" style="margin:4px 0 0;color:var(--soft);font-size:14px">Carregando os nomes…</p>
+</section>
 
-    <ul class="steps">
-      <li><span class="num">1</span><span>Toque em copiar.</span></li>
-      <li><span class="num">2</span><span>Abra o app do seu banco e vá em <b>Pix</b>.</span></li>
-      <li><span class="num">3</span><span>Cole a chave (ou o copia e cola), escolha o valor e confirme.</span></li>
-    </ul>
+<style>
+.who{margin-top:34px}
+.ql{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+.srch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+#q{width:min(320px,100%)}
+#found{margin:0;color:var(--gold);font-weight:700}
+#list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+#list li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="who w">
+  <h2>Quem acabou de deixar o seu tijolinho</h2>
+  <label for="q" class="ql">Procure o seu nome</label>
+  <div class="srch"><input id="q" type="search" placeholder="Ex.: Camila S." autocomplete="off"><p id="found" aria-live="polite"></p></div>
+  <ul id="list"></ul>
+</section>
 
-    <details>
-      <summary>Está no computador? Mostrar QR Code</summary>
-      <div id="qr"></div>
-      <p class="qr-note">Aponte a câmera do app do banco para o código.</p>
-    </details>
-  </section>
+<style>
+.part{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.part>p{margin:0 0 18px;color:var(--soft);font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.card .n{margin:0;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.card h3{margin:0;font-size:22px;line-height:1.2}
+.card p{margin:0;color:var(--soft)}
+.card .btn,.card button{width:100%}
+.key{background:#2a0f14;border:1.5px dashed var(--line);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;word-break:break-all}
+.key small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.done{background:var(--ok)!important;color:#10240f!important;border-color:var(--ok)!important}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--soft);font-weight:700;text-align:center}
+#qr{display:grid;place-items:center;margin:12px auto 0;background:#fff;padding:10px;border-radius:12px;width:max-content}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="part w" id="participar">
+  <h2>Você pode participar desse sonho também</h2>
+  <p>Deixe o seu tijolinho aqui:</p>
+  <div class="cards">
+    <article class="card">
+      <p class="n">1 · EBOOKS</p>
+      <h3>📘 7 ebooks pelo preço de 1</h3>
+      <p>Leve todos os meus ebooks e ajude a nossa missão. Cada ebook vendido é um tijolinho na nossa casa.</p>
+      <button class="btn" id="goEbook" type="button">Quero o combo com 7 ebooks</button>
+    </article>
+    <article class="card" id="pix">
+      <p class="n">2 · PIX</p>
+      <h3>Abençoe com Pix</h3>
+      <p>Muita gente pediu a nossa chave Pix para abençoar sem receber nada em troca. Por isso, ela está aqui.</p>
+      <div class="key"><small id="keyType">Chave Pix</small><span id="keyText"></span></div>
+      <button id="copyKey" type="button"><span>Copiar chave Pix</span></button>
+      <button id="copyCode" class="ghost" type="button"><span>Copiar Pix copia e cola</span></button>
+      <details><summary>Está no computador? Mostrar QR Code</summary><div id="qr"></div></details>
+    </article>
+  </div>
+  <p class="aviso" id="aviso" hidden>🧱 Após a compra, volte aqui e veja o seu tijolinho sendo colocado na casa!</p>
+</section>
 
-  <section class="show" id="show" aria-label="O show da nossa casa">
-    <h2>O show da nossa casa</h2>
-    <p>Cada ebook comprado é um tijolinho. Procure o seu nome e deixe um recado pra gente!</p>
-    <iframe id="showf" src="show.html" title="O show da nossa casa" loading="lazy"></iframe>
-  </section>
+<style>
+.join{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.aviso{margin:18px 0 0;background:#4a1c25;border:1.5px dashed var(--gold);border-radius:16px;padding:14px 16px;font-weight:700;text-align:center;font-size:17px;animation:pop .4s ease-out}
+.aviso[hidden],.join[hidden]{display:none}
+.oi{margin:0 0 6px;color:var(--gold);font-weight:800;font-size:18px}
+.join>p{margin:0 0 14px;color:var(--soft)}
+.jf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:12px;align-items:end}
+.jf label{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
+#jok{margin:10px 0 0;color:var(--gold);font-weight:700;min-height:1.5em}
+@media(max-width:720px){.jf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="join w" id="join" hidden>
+  <p class="oi" id="oi"></p>
+  <h2>Entre no show você também</h2>
+  <p>Coloque o seu @ do Instagram e um recado. Seu bonequinho entra no palco na hora com o seu @, e depois que a Ellen aprovar, todo mundo vê o seu recado e o seu perfil no show.</p>
+  <form class="jf" id="jf">
+    <div><label for="jn">Seu @ do Instagram</label><input id="jn" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="@seuperfil" required></div>
+    <div><label for="jm">Sua mensagem</label><input id="jm" maxlength="45" placeholder="Ex.: Vocês vão conseguir!" required></div>
+    <input id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button type="submit">Entrar no show</button>
+  </form>
+  <p id="jok" aria-live="polite"></p>
+</section>
 
-  <a class="to-story" href="#historia">Conheça a nossa história<span>↓</span></a>
-
+<style>
+.hist{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.hist summary{font-size:18px}
+.story{max-width:680px;margin:18px auto 0}
+.story h2{font-size:26px}
+.story p{margin:0 0 14px;font-size:17px}
+.story .big{font-size:21px;line-height:1.35;margin:22px 0;padding-left:14px;border-left:4px solid var(--gold)}
+.sign{font-weight:700}.sign small{display:block;color:var(--soft);font-weight:600}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--gold);color:#2a0f14;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;transition:all .25s ease;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<section class="hist w">
+  <details><summary>Conheça a nossa história</summary>
   <article class="story" id="historia">
     <h2>Dois filhos, uma conta negativa e um sonho que continua de pé</h2>
 
@@ -181,16 +245,148 @@
 
     <p class="sign">Com carinho,<br>Ellen Rodrigues<small>@ellenrodriguesr9</small></p>
   </article>
-
-  <a class="btn btn-main back-top" href="https://pay.hotmart.com/V108580193W?checkoutMode=10" target="_blank" rel="noopener" style="text-decoration:none">Quero o combo com 7 ebooks</a>
-  <a class="btn btn-ghost" href="#pix" style="text-decoration:none">Quero abençoar com Pix</a>
-
-  <footer>Obrigada por fazer parte da nossa história.</footer>
+  </details>
+</section>
+<footer>Obrigada por fazer parte da nossa história. 🤍</footer>
+<style>
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,6,10,.78);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.box{background:var(--card);border:2px solid var(--gold);border-radius:24px;padding:26px 22px 20px;max-width:400px;width:100%;text-align:center;animation:pop .3s ease-out}
+.box .ic{font-size:40px;line-height:1;margin:0 0 6px}
+.box h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.box p{margin:0 0 18px;color:var(--soft)}
+.box .btn{width:100%}
+.box [hidden]{display:none}
+.box .ghost{width:100%;margin-top:10px}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <p class="ic">🧱</p>
+    <h3 id="mT">Que alegria ter você nesse sonho! 🤍</h3>
+    <p id="mP">Depois da compra, volta aqui pertinho da gente: coloque o seu @ e deixe uma mensagem, que o seu bonequinho vai colocar um tijolinho na nossa casa com todo o carinho.</p>
+    <a class="btn" id="mGo" href="https://pay.hotmart.com/V108580193W?checkoutMode=10" target="_blank" rel="noopener">Prosseguir para a compra</a>
+  </div>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+{
+// Endereço do "App da Web" da planilha de recados (Apps Script). Vazio = recados só aparecem pra quem escreveu.
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz9rVczvnEV0SPyyPNeQVBzdfIduNVv0p4MgWHdcPn4eyVnnjAvIDKVaV2wcd9BjYTP/exec";
+let NAMES=[];
+const NS="http://www.w3.org/2000/svg";
+const $=i=>document.getElementById(i);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const SHIRTS=["#ff8fab","#7ec8e3","#ffd166","#9be38c","#c3a6ff","#ff9f68","#f7f7f7"];
+const SKIN=["#f1c7a3","#d9a47c","#a8714d","#7a4b2f","#f6d5bd"];
+const HAIR=["#2b1a12","#5a3825","#a0642f","#e2b062","#111"];
+const BW=30,BH=14,X0=360,YB=592,COLS=16;
+const SLOTS=[];for(let r=0;r<19;r++)for(let c=0;c<=COLS;c++){const off=r%2?BW/2:0,x=X0+c*BW-off,y=YB-(r+1)*BH,cx=x+BW/2,top=y,half=240*Math.max(0,Math.min(1,(top-342)/68));if(cx<X0-BW/2||cx>840+BW/2)continue;if(top+BH<410&&Math.abs(cx-600)>half+BW/2)continue;if(top+BH<342)continue;SLOTS.push({x,y})}
+const T=SLOTS.length;
+const people=$("people"),bricks=$("bricks"),list=$("list"),num=$("num");
+let placed=0,next=0,actors=[],last=0,spawnT=0,paused=false;
+
+const META=15000;
+const FRASES=["Menos 1 ebook! Vocês vão conseguir!","Falta pouco pra 15 mil!","Aquele que prometeu é fiel!","Essa casa já é de vocês!","Tamo junto, família!","Mais um tijolinho de fé!","Bora, Ellen! Bora, Roner!","Deus está construindo!"];
+let idx=0,sL=0,sR=0;const FILA=[];let APROV=[],apI=0,spawnN=0;const SPOTL=[200,325],SPOTR=[1000,875];
+function slot(i){return SLOTS[Math.min(T-1,i)]}
+
+const BC=["#efe1a6","#e9d995","#f2e6b2","#e4d38d"];
+function addBrick(i){if(i>=T)return;const s=SLOTS[i];el("rect",{x:s.x+.5,y:s.y+.5,width:BW-1,height:BH-1,fill:BC[i%4],stroke:"#cdbd7a","stroke-width":1},bricks);
+$("details").setAttribute("opacity",(.35+.65*Math.min(1,(i+1)/T)).toFixed(2))}
+
+const FEM_EXTRA=new Set("raquel isabel mabel ester esther ingrid beatriz thais lais tais isis ines ellen hellen helen kellen carmen evelyn evelin yasmin yasmim jasmin elen ellyn margaret bernadett nur iris lis liz luz day kelly milly thamy tamy tati dani gisely nathaly nathaly sarah deborah".split(" "));
+const MASC_EXTRA=new Set("henrique felipe filipe phellipe phillipe phelyppe jorge guilherme alexandre vicente dante mike jose eike eloy ney davi levi toni fillipi luis denis elvis moises ulisses ulysses kelvin alvin jean alan allan ryan ramon ruan iann luca".split(" "));
+const norm0=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function isFem(name){const f=norm0(name.split(" ")[0]);if(FEM_EXTRA.has(f))return true;if(MASC_EXTRA.has(f))return false;
+  return /a$/.test(f)||/e$/.test(f)||/(y|i)$/.test(f)||/(is|ys|es)$/.test(f)||/(en|yn|in)$/.test(f)||/(z|h)$/.test(f)}
+function makeActor(name,frase){
+  const left=idx%2===0, fem=isFem(name);
+  const g=el("g",{},people);
+  const hairC=HAIR[Math.floor(Math.random()*HAIR.length)];
+  if(fem)el("path",{d:"M-15,-72 Q-17,-50 -12,-44 L12,-44 Q17,-50 15,-72 Q0,-96 -15,-72Z",fill:hairC},g);
+  const legs=el("g",{},g);
+  const l1=el("line",{x1:0,y1:-26,x2:-6,y2:0,stroke:"#3a2a4a","stroke-width":6,"stroke-linecap":"round"},legs);
+  const l2=el("line",{x1:0,y1:-26,x2:6,y2:0,stroke:"#3a2a4a","stroke-width":6,"stroke-linecap":"round"},legs);
+  const shirt=SHIRTS[Math.floor(Math.random()*SHIRTS.length)];
+  el("rect",{x:-13,y:-58,width:26,height:34,rx:10,fill:shirt},g);
+  if(fem)el("path",{d:"M-13,-34 L-17,-22 L17,-22 L13,-34Z",fill:shirt},g);
+  const skin=SKIN[Math.floor(Math.random()*SKIN.length)];
+  el("circle",{cx:0,cy:-70,r:13,fill:skin},g);
+  el("path",{d:fem?"M-14,-70 Q-12,-90 3,-86 Q14,-84 14,-70 Q8,-80 -2,-79 Q-9,-78 -14,-70Z":"M-13,-72 Q0,-92 13,-72 Q6,-80 -13,-72Z",fill:hairC},g);
+  el("circle",{cx:-4,cy:-70,r:1.8,fill:"#222"},g);el("circle",{cx:4,cy:-70,r:1.8,fill:"#222"},g);
+  el("path",{d:"M-4,-64 Q0,-61 4,-64",stroke:"#222","stroke-width":1.6,fill:"none","stroke-linecap":"round"},g);
+  const brick=el("rect",{x:-14,y:-47,width:28,height:13,rx:2,fill:"#efe1a6",stroke:"#b8a65f","stroke-width":1.5},g);
+  const armA={stroke:skin,"stroke-width":5,"stroke-linecap":"round"};
+  const a1=el("line",{x1:-11,y1:-53,x2:-13,y2:-41,...armA},g),a2=el("line",{x1:11,y1:-53,x2:13,y2:-41,...armA},g);
+  const tagW=Math.max(60,name.length*10+20);
+  const tag=el("g",{},g);
+  el("rect",{x:-tagW/2,y:-118,width:tagW,height:26,rx:13,fill:frase?"#ffc94a":"#fff7ec"},tag);
+  const t=el("text",{x:0,y:-100,"text-anchor":"middle","font-family":"Baloo 2, sans-serif","font-weight":700,"font-size":16,fill:"#2a0f14"},tag);t.textContent=name;
+  const bub=el("g",{opacity:0},g);
+  const fr=frase||FRASES[Math.floor(Math.random()*FRASES.length)],bw=Math.max(150,fr.length*8.6+28);
+  el("rect",{x:-bw/2,y:-178,width:bw,height:44,rx:14,fill:"#ffc94a"},bub);
+  el("path",{d:"M-8,-135 L0,-122 L8,-135Z",fill:"#ffc94a"},bub);
+  const bt=el("text",{x:0,y:-150,"text-anchor":"middle","font-family":"Baloo 2, sans-serif","font-weight":800,"font-size":17,fill:"#2a0f14"},bub);bt.textContent=fr;
+  const start=left?-60:1260, stop=frase?(left?560:640):(left?SPOTL[(sL++)%2]:SPOTR[(sR++)%2]);
+  return{g,l1,l2,a1,a2,carry:true,brick,bub,name,dir:left?1:-1,x:start,start,stop,phase:"in",t:0,step:0};
+}
+
+function tick(now){
+  const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+  if(!paused&&window.__aberto){
+    spawnT-=dt;
+    if(spawnT<=0&&actors.length<4&&(FILA.length||NAMES.length)){let a;if(!FILA.length&&APROV.length&&!actors.some(x=>x.mine)&&++spawnN%4===0){FILA.push(APROV[apI++%APROV.length])}if(FILA.length&&!actors.some(x=>x.mine)){const f=FILA.shift();a=makeActor(f.n,f.m);a.first=false;a.mine=true}else{a=makeActor(NAMES[idx%NAMES.length]);a.first=idx<NAMES.length;idx++}actors.push(a);spawnT=1.2}
+    for(const a of actors){
+      const sp=150;
+      if(a.phase==="in"){a.x+=a.dir*sp*dt;a.step+=dt*10;if((a.stop-a.x)*a.dir<=0){a.x=a.stop;a.t=0;
+          if(a.first){placed++;num.textContent=placed.toLocaleString("pt-BR");const li=document.createElement("li");li.textContent=a.name;list.prepend(li);while(list.children.length>60)list.lastChild.remove()}
+          if(a.first&&placed<=T&&!a.mine){a.phase="drop";a.slot=placed-1;a.s=slot(a.slot)}else{a.phase="talk";a.brick.remove();a.bub.setAttribute("opacity",1)}}}
+      else if(a.phase==="talk"){a.t+=dt;if(a.t>(a.mine?5:2.4)){a.bub.setAttribute("opacity",0);a.phase="out";a.dir*=-1}}
+      else if(a.phase==="drop"){
+        a.t+=dt/0.9;const k=Math.min(1,a.t);
+        const hx=a.x,hy=610-48;
+        const bx=hx+(a.s.x+3-hx)*k-14*(1-k), by=hy+(a.s.y-hy)*k-Math.sin(k*Math.PI)*90;
+        a.brick.setAttribute("x",bx-a.x);a.brick.setAttribute("y",by-610);
+        if(k>=1){a.brick.remove();addBrick(a.slot);a.phase="out";a.dir*=-1}
+      }
+      else{a.x+=a.dir*sp*dt;a.step+=dt*10;if(a.x<-80||a.x>1280){a.g.remove();a.dead=1}}
+      const still=a.phase==="drop"||a.phase==="talk";const sw=still?0:Math.sin(a.step)*8,bob=still?0:Math.abs(Math.sin(a.step))*-3;
+      a.l1.setAttribute("x2",-sw);a.l2.setAttribute("x2",sw);
+      if(a.phase==="in"){a.a1.setAttribute("x2",-13);a.a1.setAttribute("y2",-41);a.a2.setAttribute("x2",13);a.a2.setAttribute("y2",-41)}
+      else if(a.phase==="drop"){const k=Math.min(1,a.t);a.a1.setAttribute("x2",-13+k*2);a.a1.setAttribute("y2",-41-k*24);a.a2.setAttribute("x2",13-k*2);a.a2.setAttribute("y2",-41-k*24)}
+      else if(a.phase==="talk"){const w=Math.sin(a.t*10)*5;a.a1.setAttribute("x2",-12);a.a1.setAttribute("y2",-34);a.a2.setAttribute("x2",20+w);a.a2.setAttribute("y2",-72)}
+      else{a.a1.setAttribute("x2",-14+sw*.6);a.a1.setAttribute("y2",-34);a.a2.setAttribute("x2",14-sw*.6);a.a2.setAttribute("y2",-34)}
+      a.g.setAttribute("transform",`translate(${a.x},${610+bob})`);
+    }
+    actors=actors.filter(a=>!a.dead);
+  }
+  requestAnimationFrame(tick);
+}
+function reset(){people.innerHTML="";bricks.innerHTML="";$("details").setAttribute("opacity",".35");list.innerHTML="";actors=[];placed=0;idx=0;num.textContent=0;spawnT=0}
+$("play").addEventListener("click",()=>{paused=!paused;$("play").textContent=paused?"Continuar":"Pausar"});
+$("again").addEventListener("click",()=>{reset();paused=false;$("play").textContent="Pausar"});
+const norm=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const arroba=v=>{const h=v.toLowerCase().replace(/^.*instagram\.com\//,"").replace(/[^a-z0-9._]/g,"").slice(0,30);return h?"@"+h:""};
+$("jn").addEventListener("input",()=>{const el=$("jn"),v=arroba(el.value);if(el.value&&el.value!==v)el.value=v||"@"});
+$("jf").addEventListener("submit",e=>{e.preventDefault();const n=arroba($("jn").value),m=$("jm").value.trim();if(!n||n.length<2||!m){$("jok").textContent="Coloque o seu @ do Instagram e o recado.";return}
+  FILA.push({n,m:m.slice(0,45)});paused=false;$("play").textContent="Pausar";$("jf").reset();
+  if(SCRIPT_URL){fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:n,recado:m.slice(0,45),site:$("site").value})}).catch(()=>{})}
+  $("jok").textContent=`Prontinho, ${n}! Seu bonequinho já está entrando no palco. Seu recado foi enviado e, depois de aprovado, aparece pra todo mundo.`;$("sc").scrollIntoView({behavior:"smooth",block:"center"})});
+$("q").addEventListener("input",()=>{const q=norm($("q").value),out=$("found");if(q.length<2){out.textContent="";return}
+  const n=NAMES.filter(x=>norm(x).startsWith(q)).length;
+  out.textContent=n?`Achamos ${n.toLocaleString("pt-BR")} tijolinho${n>1?"s":""} com esse nome. Seu tijolinho já está na casa!`:"Ainda não achamos esse nome. Tente só o primeiro nome.";});
+fetch("names.json").then(r=>r.json()).then(n=>{NAMES=n;$("tot").textContent=`${n.length.toLocaleString("pt-BR")} tijolinhos garantidos até agora`;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){for(let i=0;i<Math.min(T,n.length);i++)addBrick(i);n.slice(-60).reverse().forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li)});placed=n.length;idx=n.length;num.textContent=n.length.toLocaleString("pt-BR")}
+}).catch(()=>{$("tot").textContent="Não foi possível carregar os nomes."});
+function loadAprov(){if(!SCRIPT_URL)return;fetch(SCRIPT_URL).then(r=>r.json()).then(a=>{if(Array.isArray(a))APROV=a.filter(x=>x&&x.n&&x.m).map(x=>({n:String(x.n).slice(0,31),m:String(x.m).slice(0,45)}))}).catch(()=>{})}
+loadAprov();setInterval(loadAprov,300000);
+const fit=()=>$("sc").setAttribute("viewBox",innerWidth<600?"140 60 920 620":"0 0 1200 680");addEventListener("resize",fit);fit();
+requestAnimationFrame(tick);
+}
+</script>
+<script>
+{
   // ====== CONFIGURAÇÃO ======
   const PIX = {
     key: "ellenrodriguesr9@gmail.com", // chave Pix (celular no formato +5548999999999, e-mail, CPF só números ou chave aleatória)
@@ -245,27 +441,6 @@
     setTimeout(()=>{ btn.classList.remove("done"); label.textContent = original; }, 3000);
   }
 
-  // Contagem regressiva: 70 dias a partir de 20/11/2026, até o fim de 29/01/2027 (horário de Brasília)
-  (function(){
-    const deadline = new Date("2027-01-29T23:59:59-03:00").getTime();
-    const $ = id => document.getElementById(id);
-    const pad = n => String(n).padStart(2,"0");
-    function tick(){
-      let ms = deadline - Date.now();
-      if (ms <= 0){
-        $("countdown").style.display = "none";
-        $("cdCap").textContent = "Chegou o dia! Obrigada por cada oração 🤍";
-        return clearInterval(timer);
-      }
-      const s = Math.floor(ms/1000);
-      $("cdD").textContent = Math.floor(s/86400);
-      $("cdH").textContent = pad(Math.floor(s%86400/3600));
-      $("cdM").textContent = pad(Math.floor(s%3600/60));
-      $("cdS").textContent = pad(s%60);
-    }
-    const timer = setInterval(tick, 1000);
-    tick();
-  })();
 
   const hasKey = PIX.key.trim().length > 0;
   document.getElementById("keyType").textContent = PIX.keyLabel;
@@ -285,7 +460,129 @@
     try { new QRCode(document.getElementById("qr"), { text: pixPayload(), width: 200, height: 200, colorDark:"#3B2A1D", colorLight:"#ffffff", correctLevel: QRCode.CorrectLevel.M }); }
     catch(e){}
   }
-  addEventListener("message",e=>{if(e.source===document.getElementById("showf").contentWindow&&e.data&&typeof e.data.showH==="number")document.getElementById("showf").style.height=Math.min(4000,Math.max(500,e.data.showH))+"px"});
+
+  // contagem regressiva até o fim de 29/01/2027 (horário de Brasília)
+  const deadline=new Date("2027-01-29T23:59:59-03:00").getTime(),pad=n=>String(n).padStart(2,"0"),$=id=>document.getElementById(id);
+  function cdTick(){let ms=deadline-Date.now();if(ms<=0){$("cd").style.display="none";$("cdCap").textContent="Chegou o dia! Obrigada por cada oração 🤍";return}
+    const s=Math.floor(ms/1000);$("cdD").textContent=Math.floor(s/86400);$("cdH").textContent=pad(Math.floor(s%86400/3600));$("cdM").textContent=pad(Math.floor(s%3600/60));$("cdS").textContent=pad(s%60)}
+  cdTick();setInterval(cdTick,1000);
+  // abre as cortinas assim que a página carrega
+  const abrir=()=>{document.getElementById("sc").classList.add("aberto");setTimeout(()=>{window.__aberto=true},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1700)};
+  setTimeout(abrir,700);
+}
+</script>
+<script>
+{
+  // Mostra o aviso quando a pessoa vai comprar ou fazer o Pix, e libera o "Entre no show" quando ela volta (ou depois de 15 s).
+  const $=id=>document.getElementById(id),KEY="nossaCasaParticipou",ESPERA=15000;
+  const TXT={ebook:"Que bom que você voltou! Obrigada por levar os ebooks 🤍",pix:"Que bom que você voltou! Obrigada por nos abençoar 🤍"};
+  let via=null,quando=0,timer=null,saiu=false;
+  const ler=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}};
+  const gravar=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+  function liberar(rolar){
+    if(!$("join").hidden)return;
+    $("oi").textContent=TXT[via]||"Obrigada por participar desse sonho 🤍";
+    $("join").hidden=false;$("aviso").hidden=true;
+    if(rolar)$("join").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function clicou(qual){
+    via=qual;quando=Date.now();gravar({via,t:quando});
+    $("aviso").textContent=qual==="pix"?"🧱 Depois de fazer o Pix, volte aqui e veja o seu tijolinho sendo colocado na casa!":"🧱 Após a compra, volte aqui e veja o seu tijolinho sendo colocado na casa!";
+    if($("join").hidden)$("aviso").hidden=false;
+    clearTimeout(timer);timer=setTimeout(()=>liberar(!document.hidden),ESPERA);
+  }
+  const fechar=()=>{$("modal").hidden=true};
+  $("goEbook").addEventListener("click",()=>abrir("ebook"));
+  $("mGo").addEventListener("click",()=>{$("modal").hidden=true;clicou("ebook")});
+  $("modal").addEventListener("click",e=>{if(e.target===$("modal")||$("mGo").hidden)fechar()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)fechar()});
+  let autoFecha=null;
+  function abrir(qual){
+    const pix=qual==="pix";
+    $("mT").textContent=pix?"Pix copiado! Obrigada de coração 🤍":"Que alegria ter você nesse sonho! 🤍";
+    $("mP").textContent=pix?"Agora é só abrir o app do seu banco, colar o Pix e confirmar. Depois, volta aqui pertinho da gente: coloque o seu @ e deixe uma mensagem, que o seu bonequinho vai colocar um tijolinho na nossa casa com todo o carinho. Obrigada por fazer parte da nossa história!":"Depois da compra, volta aqui pertinho da gente: coloque o seu @ e deixe uma mensagem, que o seu bonequinho vai colocar um tijolinho na nossa casa com todo o carinho.";
+    $("mGo").hidden=pix;
+    $("modal").hidden=false;
+    clearTimeout(autoFecha);
+    if(pix){clicou("pix");autoFecha=setTimeout(()=>{$("modal").hidden=true},9000)}else $("mGo").focus();
+  }
+  $("copyKey").addEventListener("click",()=>abrir("pix"));
+  $("copyCode").addEventListener("click",()=>abrir("pix"));
+  document.addEventListener("visibilitychange",()=>{
+    if(!via)return;
+    if(document.hidden){saiu=true;return}
+    if(saiu&&Date.now()-quando>=ESPERA)liberar(true);
+  });
+  // Quem já participou (nos últimos 7 dias) e voltou depois encontra o "Entre no show" aberto.
+  const antes=ler();if(antes&&Date.now()-antes.t<7*864e5){via=antes.via;quando=antes.t;liberar(false)}
+}
+</script>
+<script>
+{
+  // Músicas originais, feitas no próprio navegador. Cada horário tem a sua (pelo relógio de quem abre o site):
+  // manhã (6h às 12h) marimba alegre · tarde (12h às 18h) vanerão · noite (18h às 6h) caixinha de música.
+  // Começa no primeiro toque na tela, entrando aos poucos e em volume baixo.
+  const btn=document.getElementById("mus");
+  let ctx=null,master=null,ligada=false,nextT=0,step=0,timer=null,ruido=null,musica=null;
+  const VOL=.12,ENTRADA=7;
+  const hz=m=>440*2**((m-69)/12);
+  function env(g,t,vol,dur,ataque){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+ataque);g.gain.setValueAtTime(vol*.8,t+Math.max(ataque,dur-.03));g.gain.exponentialRampToValueAtTime(.0008,t+dur+.05)}
+  function tom(m,t,dur,tipo,vol,ataque=.008){const o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo;o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+ataque);g.gain.exponentialRampToValueAtTime(.0006,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.05)}
+  function gaita(m,t,dur,vol){
+    const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=3400;f.Q.value=.8;
+    const g=ctx.createGain();env(g,t,vol,dur,.008);f.connect(g).connect(master);
+    [[0,"sawtooth",1],[9,"sawtooth",.7],[-9,"square",.35],[1200,"square",.12]].forEach(([det,tipo,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=tipo;o.frequency.value=hz(m);o.detune.value=det;og.gain.value=a;o.connect(og).connect(f);o.start(t);o.stop(t+dur+.08)});
+  }
+  function baixo(m,t,dur,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=hz(m);env(g,t,vol,dur,.006);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.08)}
+  function bumbo(t,v=.55){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(50,t+.1);
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(master);o.start(t);o.stop(t+.18)}
+  function chiado(t,vol,dur=.05){const n=ctx.createBufferSource();n.buffer=ruido;const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=6500;
+    const g=ctx.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+dur);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+dur+.02)}
+  function sino(m,t,vol){tom(m,t,1.6,"sine",vol,.004);tom(m+12,t,.5,"sine",vol*.25,.004)}
+
+  const V_MEL=[[[0, 71, 2], [2, 74, 2], [4, 79, 2], [6, 74, 2]], [[0, 79, 1], [1, 78, 1], [2, 76, 1], [3, 74, 1], [4, 76, 1], [5, 74, 1], [6, 72, 1], [7, 71, 1]], [[0, 69, 2], [2, 74, 2], [4, 78, 2], [6, 81, 2]], [[0, 81, 1], [1, 79, 1], [2, 78, 1], [3, 76, 1], [4, 78, 1], [5, 76, 1], [6, 74, 1], [7, 72, 1]], [[0, 74, 2], [2, 78, 2], [4, 81, 2], [6, 78, 2]], [[0, 76, 1], [1, 74, 1], [2, 73, 1], [3, 74, 1], [4, 76, 1], [5, 78, 1], [6, 79, 1], [7, 81, 1]], [[0, 83, 3], [3, 79, 1], [4, 74, 2], [6, 78, 2]], [[0, 79, 6]], [[0, 67, 2], [2, 71, 2], [4, 74, 2], [6, 79, 2]], [[0, 83, 1], [1, 81, 1], [2, 79, 1], [3, 78, 1], [4, 79, 1], [5, 81, 1], [6, 83, 1], [7, 86, 1]], [[0, 84, 2], [2, 79, 2], [4, 76, 2], [6, 79, 2]], [[0, 81, 1], [1, 79, 1], [2, 77, 1], [3, 76, 1], [4, 77, 1], [5, 79, 1], [6, 81, 1], [7, 84, 1]], [[0, 83, 2], [2, 79, 2], [4, 74, 2], [6, 79, 2]], [[0, 81, 1], [1, 78, 1], [2, 76, 1], [3, 74, 1], [4, 76, 1], [5, 78, 1], [6, 81, 1], [7, 78, 1]], [[0, 79, 1], [1, 74, 1], [2, 71, 1], [3, 74, 1], [4, 79, 1]], [[0, 79, 6]]],V_R=[43, 43, 38, 38, 38, 38, 43, 43, 43, 43, 36, 36, 43, 38, 43, 43],V_Q=[38, 38, 45, 45, 45, 45, 38, 38, 38, 38, 43, 43, 38, 45, 38, 38],V_A=[[55, 59, 62], [55, 59, 62], [54, 57, 62], [54, 57, 62], [54, 57, 62], [54, 57, 62], [55, 59, 62], [55, 59, 62], [55, 59, 62], [55, 59, 62], [55, 60, 64], [55, 60, 64], [55, 59, 62], [54, 57, 62], [55, 59, 62], [55, 59, 62]];
+  const M_MEL=[[76, 79, 76, 72, 74, 76, 79, 0], [74, 71, 74, 79, 77, 76, 74, 0], [72, 76, 81, 79, 76, 72, 76, 0], [77, 81, 79, 77, 76, 74, 72, 0], [76, 79, 84, 83, 81, 79, 76, 79], [86, 83, 79, 81, 83, 86, 83, 0], [81, 84, 81, 77, 79, 81, 79, 77], [76, 74, 71, 74, 79, 0, 0, 0]],M_B=[48, 43, 45, 41, 48, 43, 41, 43],M_A=[[60, 64, 67], [59, 62, 67], [57, 60, 64], [57, 60, 65], [60, 64, 67], [59, 62, 67], [57, 60, 65], [59, 62, 67]];
+  const N_MEL=[[[0, 81, 2], [2, 84, 2], [4, 81, 2]], [[0, 79, 3], [3, 76, 1], [4, 72, 2]], [[0, 77, 2], [2, 81, 2], [4, 86, 2]], [[0, 84, 3], [3, 82, 1], [4, 77, 2]], [[0, 81, 2], [2, 84, 2], [4, 89, 2]], [[0, 88, 2], [2, 84, 2], [4, 79, 2]], [[0, 82, 2], [2, 81, 2], [4, 79, 2]], [[0, 77, 6]]],N_B=[41, 48, 38, 46, 41, 48, 46, 41],N_A=[[65, 69, 72], [64, 67, 72], [62, 65, 69], [62, 65, 70], [65, 69, 72], [64, 67, 72], [62, 65, 70], [65, 69, 72]];
+  const MUSICAS={
+    manha:{nome:"manhã",S:60/104/2,passos:8,toca(st,t){const bar=Math.floor(st/8)%8,i=st%8,m=M_MEL[bar][i];
+      if(m){tom(m,t,.34,"triangle",.2);tom(m+12,t,.12,"sine",.05)}
+      if(i===0||i===4){baixo(M_B[bar],t,.34,.28);bumbo(t,.3)}
+      if(i===2||i===6)baixo(M_B[bar]+12,t,.18,.14);
+      if(i%2===1)M_A[bar].forEach(c=>tom(c,t,.16,"triangle",.045));
+      chiado(t,i%2?.03:.015)}},
+    tarde:{nome:"tarde",S:60/140/4,passos:8,toca(st,t){const bar=Math.floor(st/8)%V_MEL.length,i=st%8,S=60/140/4;
+      V_MEL[bar].forEach(([p,m,d])=>{if(p===i&&m)gaita(m,t,d*S*(d>1?.9:.75),.11)});
+      if(i===0)baixo(V_R[bar],t,S*1.6,.34);if(i===4)baixo(V_Q[bar],t,S*1.6,.3);
+      if(i===2||i===6)V_A[bar].forEach(c=>gaita(c,t,S*1.1,.03));
+      if(i===0||i===4)bumbo(t);chiado(t,i===2||i===6?.09:.035,i===2||i===6?.09:.04)}},
+    noite:{nome:"noite",S:60/80/2,passos:6,toca(st,t){const bar=Math.floor(st/6)%8,i=st%6;
+      N_MEL[bar].forEach(([p,m])=>{if(p===i)sino(m,t,.16)});
+      if(i===0)tom(N_B[bar],t,1.8,"triangle",.2,.05);
+      if(i===2||i===4)N_A[bar].forEach((c,k)=>sino(c,t+k*.05,.035))}}
+  };
+  function doHorario(){const h=new Date().getHours();return h>=6&&h<12?"manha":h>=12&&h<18?"tarde":"noite"}
+  function agenda(){while(nextT<ctx.currentTime+.3){musica.toca(step,nextT);nextT+=musica.S;step++}}
+  function ligar(qual){
+    try{
+      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+        ruido=ctx.createBuffer(1,ctx.sampleRate*.1,ctx.sampleRate);const d=ruido.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
+      musica=MUSICAS[qual||doHorario()];step=0;
+      ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(0,t);master.gain.linearRampToValueAtTime(VOL,t+(qual?1.5:ENTRADA));
+      nextT=t+.05;clearInterval(timer);timer=setInterval(agenda,70);agenda();
+      ligada=true;btn.textContent="🔇 Desligar música";btn.setAttribute("aria-pressed","true");
+    }catch(e){}
+  }
+  function desligar(){ligada=false;clearInterval(timer);if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{if(!ligada)ctx.suspend()},450)}
+    btn.textContent="🎵 Ligar música";btn.setAttribute("aria-pressed","false")}
+  btn.addEventListener("click",()=>ligada?desligar():ligar());
+  // Quem já foi pra compra ou pro banco e voltou depois não ouve a música sozinha.
+  let jaTocou=(()=>{try{return !!localStorage.getItem("nossaCasaParticipou")}catch(e){return false}})();
+  const primeiro=e=>{if(jaTocou)return;jaTocou=true;removeEventListener("pointerdown",primeiro,true);removeEventListener("keydown",primeiro,true);if(e.target!==btn)ligar()};
+  if(!jaTocou){addEventListener("pointerdown",primeiro,true);addEventListener("keydown",primeiro,true)}
+  // Ao sair da página (ir pra compra ou pro banco) a música desliga e, na volta, fica desligada: a pessoa liga se quiser.
+  document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden&&ligada){desligar();ctx.suspend()}});
+}
 </script>
 </body>
 </html>
